@@ -26,6 +26,8 @@ To use this sample you will need a Windows Azure Active Directory Tenant. If you
 
 After you get your Windows Azure AD tenant, add this sample app to your tenant so you can use it to protect your API endpoints. If you need help with this step, see: [Register the REST API Service Windows Azure Active Directory](https://github.com/WindowsAzureAD/Azure-AD-TODO-Server-Sample-For-Node/wiki/Setup-Windows-Azure-AD)
 
+As part of registration you will be asked for your replyURL. For this walkthrough, you should have used http://localhost:8888/auth/provider/callback
+
 ### Step 3: Download node.js for your platform
 To successfully use this sample, you must have a working installation of Node.js.
 
@@ -128,13 +130,14 @@ The output of the commadn should appear similar to the following:
 
 ### Step 7: Add Passport.js OAuth2 Support to your Web API
 
-Next, we will add the OAuth strategy, using passport-oauth-ad, a OAuth2 handler for  [Passport](http://passportjs.org/). We will also add JWT token handler support by using node-jwt, and add restify's support for OAuth2 as well.
+Next, we will add the OAuth strategy, using passport-oauth, a OAuth2 handler for  [Passport](http://passportjs.org/). We will also add JWT token handler support by using node-jwt, and install support for Bearer tokens.
+
+**NOTE:** Although OAuth2 provides a framework in which any known token type can be issued, only certain token types have gained wide-spread use. For protecting endpoints, that has turned out to be Bearer Tokens. Bearer tokens are the most widely issued type of token in OAuth2, and many implementations assume that bearer tokens are the only type of token issued.
 
 From the command-line, change directories to the **azuread** directory. 
 
 Type the following command to install Passport.js passport-azure-ad module:
 
-`npm install restify-oauth2`
 `npm install passport-oauth`
 `npm install passport-http-bearer`
 `npm install node-jwt`
@@ -213,8 +216,7 @@ Create a `server.js` file in our favorite editor and add the following informati
 	var bunyan = require('bunyan');
 	var getopt = require('posix-getopt');
 	var mongoose = require('mongoose/');
-	var restify = require('restify'); 
-	var restifyOAuth2 = require('restify-oauth2');
+	var restify = require('restify');
 ```
 
 Save the file. We will return to it shortly. 
@@ -255,7 +257,7 @@ To find the federation metadata document URL in the Windows Azure Management Por
 
 **NOTE:** We will add the code to parse the Federation Metadata in Step 13, known as aadutils.js.
 
-***LoginCallback:*** Enter the physical address of your app. Windows Azure AD sends the response for authenticated users to this URL. For this walkthrough, you should have used `http://localhost:8888/`. To find this value in the Windows Azure Management Portal, click Active Directory, click Integrated Apps, click your app, and click Configure. The App ID URI is at the bottom of the page in the Single Sign-On section. 
+***LoginCallback:*** Enter the physical address of your app. Windows Azure AD sends the response for authenticated users to this URL. For this walkthrough, you should have used `http://localhost:8888/auth/provider/callback`. To find this value in the Windows Azure Management Portal, click Active Directory, click Integrated Apps, click your app, and click Configure. The App ID URI is at the bottom of the page in the Single Sign-On section. 
 
 If you used a different **LoginCallback** when configuring your application in the previous steps, you can change it. See: [Updating an App](http://msdn.microsoft.com/en-us/library/windowsazure/dn132599.aspx#BKMK_Updating)
 

@@ -19,8 +19,8 @@ Once you've created your Windows Azure AD tenant, note the URL you receive (in h
 * Click Add at the bottom of the page
 * Enter “TodoListService” as the name
 * Choose the "Web application or Web API" option.
-* Enter http://localhost:8888/ as the App URL
-* Enter “http://localhost:8888/Task” as the App ID URI and click next.
+* Enter http://localhost:8888/login as the Sign-In URL
+* Enter “http://localhost:8888/auth/provider/callback” as the App ID URI and click next.
 * Choose Single Sign on as this sample doesn’t need to read or write graph data.
 
 **IMPORTANT:** When the page is displayed with your Application configured, make sure you make not of the ***Client ID*** field as you will need this for configuration.
