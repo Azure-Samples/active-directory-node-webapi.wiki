@@ -1,18 +1,9 @@
 # Register the REST API Service Windows Azure Active Directory 
 
-### Step 1: Get A Windows Azure Active Directory tenant
 
-Before running this sample, you will need to create an Azure Active Directory tenant and register the client and service in the sample with Azure AD and update the sample with your tenant information.
-
-If you don’t have your own Windows Azure AD tenant, please follow the [Create a New Directory Tenant and Add a User](http://msdn.microsoft.com/en-us/library/windowsazure/79e09d59-08b9-446a-8ead-209134a4326d#BKMK_Working) section in Windows Store app walk
-through to create one.
-
-**IMPORTANT:** Come back here after creating your tenant. Do not go through the rest of the Windows Store walkthrough. :-)
- 
-Once you've created your Windows Azure AD tenant, note the URL you receive (in https://login.windows.net/*domainName*.onmicrosoft.com format) for use with the REST API Service.
  
 
-### Step 2: Register the client and service applications in AAD and update the sample
+### Register the client and service applications in AAD and update the sample
 
 
 * In the Azure AD portal, select your tenant.
@@ -20,8 +11,7 @@ Once you've created your Windows Azure AD tenant, note the URL you receive (in h
 * Enter “TodoListService” as the name
 * Choose the "Web application or Web API" option.
 * Enter http://localhost:8888/login as the Sign-In URL
-* Enter “http://localhost:8888/auth/provider/callback” as the App ID URI and click next.
-* Choose Single Sign on as this sample doesn’t need to read or write graph data.
+* Enter “http://localhost:8888/” as the App ID URI and click next.
 
 **IMPORTANT:** When the page is displayed with your Application configured, make sure you make not of the ***Client ID*** field as you will need this for configuration.
 
