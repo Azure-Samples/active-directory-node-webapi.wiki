@@ -13,7 +13,7 @@
 * Enter http://localhost:8888/login as the Sign-In URL
 * Enter “http://localhost:8888/” as the App ID URI and click next.
 
-**IMPORTANT:** When the page is displayed with your Application configured, make sure you make not of the ***Client ID*** field as you will need this for configuration.
+**IMPORTANT:** When the page is displayed with your Application configured, make sure you make note of the ***Client ID*** field as you will need this for configuration.
 
 ### What did I just do?
 
